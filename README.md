@@ -1,28 +1,39 @@
-# Quotex historical candles and Binomo trade history in Python
+# Python dashboard examples for five trading platforms
 
-Build two CSV inputs for a Python dashboard. These examples are published by TradingBots. Run them offline with synthetic data, or pass in a connected demo client from the corresponding paid library. The scripts only read data.
+Try a watchlist, a payout board, a trade journal or a candle chart with synthetic data. TradingBots publishes these examples and sells the independent Python clients separately. All five examples run offline without a purchase. The scripts shown here read or display data only.
 
 | Dashboard task | Example | Setup and limits | Paid Python client |
 | --- | --- | --- | --- |
 | Read recent Binomo trades and update their status | [binomo_history.py](binomo_history.py) | [Binomo trade history guide](https://tradingbots.shop/binomo-api-python-guide/) | [Binomo API](https://tradingbots.shop/product/binomo-api/) |
 | Turn Quotex OHLC candles into ordered UTC chart rows | [quotex_candles.py](quotex_candles.py) | [Quotex historical candles guide](https://tradingbots.shop/quotex-api-python-guide/) | [Quotex API](https://tradingbots.shop/product/quotex-api/) |
+| Check whether a Pocket Option asset has reopened | [pocket_watchlist.py](pocket_watchlist.py) | [Pocket Option guide](https://tradingbots.shop/pocket-option-api-python-guide/) | [Pocket Option API](https://tradingbots.shop/product/pocket-option-api/) |
+| List open IQ Option instruments by market | [iq_watchlist.py](iq_watchlist.py) | [IQ Option guide](https://tradingbots.shop/iq-option-api-python-guide/) | [IQ Option API (Pro)](https://tradingbots.shop/product/iq-option-api/) |
+| Show Olymp Trade payout percentages and their age | [olymp_payout_board.py](olymp_payout_board.py) | [Olymp Trade guide](https://tradingbots.shop/olymp-trade-api-python-guide/) | [Olymp Trade API](https://tradingbots.shop/product/olymptrade-api/) |
 
 ## Check your dashboard before connecting an account
 
 - [Binomo trade history in Python](binomo-trade-history-python.md) shows how to keep a late response from replacing a newer trade status. Try the failed and empty page cases side by side.
 - [Quotex historical candles in Python](quotex-historical-candles-python.md) shows why five rows can contain just three closed minutes. Check both ends of the requested window before plotting.
+- [Pocket Option asset availability in Python](pocket-option-asset-availability-python.md) shows when a missing reading should cancel a pending alert.
+- [Open IQ Option instruments in Python](iq-option-open-instruments-python.md) groups each watchlist by binary, turbo and digital availability.
+- [Olymp Trade payouts in Python](olymp-trade-payouts-python.md) keeps a reported zero visible and labels older values as stale.
 
 See the [Python API comparison](https://tradingbots.shop/python-apis/) for other supported brokers.
 
 ## Try the examples offline
 
-Download the repository as a ZIP and extract it. In the extracted folder, use Python 3.10 or later. The examples and [tests](test_examples.py) use only the standard library. They run without an account, a purchase or a network connection.
+Download the repository as a ZIP and extract it. In the extracted folder, use Python 3.10 or later. The examples and tests use only the Python standard library. They run without an account, a purchase or a network connection.
 
 ```sh
 python quotex_candles.py
 python binomo_history.py
+python pocket_watchlist.py
+python iq_watchlist.py
+python olymp_payout_board.py
 python -m unittest -v
 ```
+
+The three watchlist and payout scripts work on sample inputs only. The Binomo and Quotex exporters also accept a connected demo client in your own application. The tests cover [CSV exports](test_examples.py), [journal and candle checks](test_dashboard_checks.py) and [watchlists and payouts](test_watchlists.py).
 
 ## How do I get historical Quotex candles in Python?
 
