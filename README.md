@@ -7,6 +7,11 @@ Build two CSV inputs for a Python dashboard. These examples are published by Tra
 | Read recent Binomo trades and update their status | [binomo_history.py](binomo_history.py) | [Binomo trade history guide](https://tradingbots.shop/binomo-api-python-guide/) | [Binomo API](https://tradingbots.shop/product/binomo-api/) |
 | Turn Quotex OHLC candles into ordered UTC chart rows | [quotex_candles.py](quotex_candles.py) | [Quotex historical candles guide](https://tradingbots.shop/quotex-api-python-guide/) | [Quotex API](https://tradingbots.shop/product/quotex-api/) |
 
+## Check your dashboard before connecting an account
+
+- [Binomo trade history in Python](binomo-trade-history-python.md) shows how to keep a late response from replacing a newer trade status. Try the failed and empty page cases side by side.
+- [Quotex historical candles in Python](quotex-historical-candles-python.md) shows why five rows can contain just three closed minutes. Check both ends of the requested window before plotting.
+
 See the [Python API comparison](https://tradingbots.shop/python-apis/) for other supported brokers.
 
 ## Try the examples offline
